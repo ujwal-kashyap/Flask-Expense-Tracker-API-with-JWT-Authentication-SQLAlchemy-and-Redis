@@ -1,9 +1,9 @@
-
 Flask
 Flask-SQLAlchemy
 Flask-JWT-Extended
 Werkzeug
 redis
 python-dotenv
-json
 pytest
+gunicorn
+psycopg2-binary
