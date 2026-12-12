@@ -3,6 +3,7 @@ os.environ["DATABASE_URL"] = "sqlite://"
 os.environ["JWT_SECRET_KEY"] = "test-secret-key"
 import pytest
 from main import app, db
+
 @pytest.fixture
 def client():
     app.config["TESTING"] = True
