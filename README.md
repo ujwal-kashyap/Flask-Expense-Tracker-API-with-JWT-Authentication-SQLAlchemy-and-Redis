@@ -189,6 +189,30 @@ Passwords are stored as hashes.
 JWT authentication protects expense endpoints.
 Users can access and modify only their own expenses.
 Sensitive environment variables are excluded from Git.
+
+🚀 Live Deployment
+Base URL: https://flask-expense-tracker-api-with-jwt.onrender.com
+☁️ Deployment Configuration
+The application is deployed using Render.
+Hosting: Render Web Service
+Production server: Gunicorn
+Redis: Render Key Value
+Environment variables: Configured through Render Dashboard
+⚡ Redis Caching Workflow
+Check Redis for the user's cached expenses.
+If cached data exists, return it.
+Otherwise, fetch expenses from the database.
+Store the result in Redis with a 60-second expiration.
+Invalidate the cache whenever an expense is added, updated, or deleted.
+📌 Project Highlights
+RESTful API development.
+JWT-based authentication and authorization.
+One-to-many relationships using SQLAlchemy.
+Redis caching and cache invalidation.
+Automated testing using Pytest.
+Cloud deployment using Render.
+
+
 👨‍💻 Author
 Ujwal Kashyap
 
