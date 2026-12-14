@@ -32,9 +32,8 @@ app.config["JWT_SECRET_KEY"]=os.getenv("JWT_SECRET_KEY")
 jwt=JWTManager(app)
 if not app.config["JWT_SECRET_KEY"]:
     raise RuntimeError("JWT_SECRET_KEY is missing from .env")
-app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv(
-    "DATABASE_URL",
-    "sqlite:///expense_tracker.db"
+app.config["SQLALCHEMY_DATABASE_URI"] = (
+    "sqlite:////var/data/expense_tracker.db"
 )
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"]=False
 db=SQLAlchemy(app)
