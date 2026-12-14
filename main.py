@@ -2,7 +2,6 @@ from flask import Flask,request,jsonify
 import os
 import json
 from flask_sqlalchemy import SQLAlchemy
-from flask_jwt_extended import JWTManager
 from datetime import datetime,timezone
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_jwt_extended import (
@@ -32,11 +31,22 @@ app.config["JWT_SECRET_KEY"]=os.getenv("JWT_SECRET_KEY")
 jwt=JWTManager(app)
 if not app.config["JWT_SECRET_KEY"]:
     raise RuntimeError("JWT_SECRET_KEY is missing from .env")
-app.config["SQLALCHEMY_DATABASE_URI"] = (
-    "sqlite:////var/data/expense_tracker.db"
-)
-app.config["SQLALCHEMY_TRACK_MODIFICATIONS"]=False
-db=SQLAlchemy(app)
+database_url = os.getenv("DATABASE_URL")
+
+if not database_url:
+    raise RuntimeError("DATABASE_URL is missing")
+
+if database_url.startswith("postgres://"):
+    database_url = database_url.replace(
+        "postgres://",
+        "postgresql://",
+        1
+    )
+
+app.config["SQLALCHEMY_DATABASE_URI"] = database_url
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
+db = SQLAlchemy(app)
 class User(db.Model):
     id=db.Column(db.Integer,primary_key=True)
     username=db.Column(db.String,nullable=False,unique=True)
